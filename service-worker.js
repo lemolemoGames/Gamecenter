@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'gamecenter-v4.3';
+const CACHE_NAME = 'gamecenter-v26_12_19';
 
 const APP_FILES = [
   './',
@@ -17,6 +17,7 @@ const APP_FILES = [
   './games/loghtsout/index.html',
   './games/woodpuzzle/index.html',
   './games/sudoku/index.html',
+  './games/slitherlink/index.html',
 ];
 
 // インストール
