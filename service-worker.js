@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'gamecenter-v26_12_19';
+const CACHE_NAME = 'gamecenter-v26_12_19_2';
 
 const APP_FILES = [
   './',
