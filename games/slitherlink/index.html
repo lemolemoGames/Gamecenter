@@ -64,35 +64,6 @@
             flex-wrap: wrap;
         }
 
-        .title-group {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .app-title {
-            font-size: 1.25rem;
-            font-weight: 800;
-            letter-spacing: 0.02em;
-            color: var(--text-primary);
-        }
-
-        .clear-badge {
-            display: none;
-            align-items: center;
-            padding: 4px 10px;
-            border-radius: 999px;
-            background: #ecfdf5;
-            color: #059669;
-            border: 1px solid #a7f3d0;
-            font-size: 0.78rem;
-            font-weight: 800;
-        }
-
-        .clear-badge.is-visible {
-            display: inline-flex;
-        }
-
         .top-actions {
             display: flex;
             align-items: center;
@@ -346,11 +317,6 @@
     <main class="app-container">
         <!-- 上部ヘッダーとサイズ選択・全体操作 -->
         <header class="header-bar">
-            <div class="title-group">
-                <h1 class="app-title">スリザーリンク</h1>
-                <span id="clearBadge" class="clear-badge" aria-live="polite">✓ CLEAR</span>
-            </div>
-
             <div class="top-actions">
                 <div class="size-select-wrapper">
                     <label for="boardSizeSelect" class="size-label">サイズ</label>
@@ -485,7 +451,7 @@
                 // メッセージ定義
                 MESSAGES: Object.freeze({
                     DEFAULT_GUIDE: '点と点の間をタップして線を引き、数字の数だけマスの周りに線を配置して、全体で1つの閉じた輪を作ってください。',
-                    CLEARED_GUIDE: 'クリアおめでとうございます！「新しい問題」から次のパズルに挑戦できます。',
+                    CLEARED_GUIDE: 'クリア！「新しい問題」から次のパズルに挑戦できます。',
                     GENERATION_FAILED: '問題の生成が上限回数内に完了しませんでした。「新しい問題」ボタンを押して再試行してください。'
                 })
             });
@@ -1309,7 +1275,6 @@
                         boardWrapper: document.getElementById('boardWrapper'),
                         boardCanvas: document.getElementById('boardCanvas'),
                         clearOverlay: document.getElementById('clearOverlay'),
-                        clearBadge: document.getElementById('clearBadge'),
                         statusPanel: document.getElementById('statusPanel')
                     };
                 },
@@ -1444,9 +1409,8 @@
                     if (GameState.hasClearEffectPlayed) return;
                     GameState.hasClearEffectPlayed = true;
 
-                    const { boardWrapper, clearOverlay, clearBadge, statusPanel } = this.elements;
+                    const { boardWrapper, clearOverlay, statusPanel } = this.elements;
                     boardWrapper.classList.add('is-cleared');
-                    clearBadge.classList.add('is-visible');
 
                     clearOverlay.classList.remove('is-animating');
                     void clearOverlay.offsetWidth; // リフロー強制でアニメーション確実に1回再生
@@ -1457,9 +1421,8 @@
                 },
 
                 resetClearPresentation() {
-                    const { boardWrapper, clearOverlay, clearBadge } = this.elements;
+                    const { boardWrapper, clearOverlay } = this.elements;
                     boardWrapper.classList.remove('is-cleared');
-                    clearBadge.classList.remove('is-visible');
                     clearOverlay.classList.remove('is-animating');
                 },
 
